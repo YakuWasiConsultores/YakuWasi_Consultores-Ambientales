@@ -38,8 +38,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/styles.css?v=20261225b">
+    <link rel="stylesheet" href="css/dark-mode.css?v=20261225b">
 
     <!-- Datos Estructurados JSON-LD (SEO Local) -->
     <script type="application/ld+json">
@@ -1038,7 +1038,25 @@
 
     <!-- Scripts -->
     <!-- Custom JS -->
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261225b"></script>
+    <script>
+        // Respaldo: si main.js en caché no tiene el login, abrir el modal igualmente
+        (function () {
+            ['nasLoginBtn', 'nasLoginBtnMobile', 'nasLoginBtnFooter'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('click', function (e) {
+                    if (el.dataset.nasReady === '1') return;
+                    e.preventDefault();
+                    var m = document.getElementById('nasLoginModal');
+                    if (m) {
+                        m.classList.add('is-open');
+                        m.setAttribute('aria-hidden', 'false');
+                    }
+                });
+            });
+        })();
+    </script>
     <script src="js/google-sheets-form.js"></script>
     <script>
         // Prefetch team images to improve perceived load time without hurting LCP

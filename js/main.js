@@ -387,7 +387,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     ['nasLoginBtn', 'nasLoginBtnMobile', 'nasLoginBtnFooter'].forEach(function(id) {
         const el = document.getElementById(id);
-        if (el) el.addEventListener('click', openNasLoginModal);
+        if (el) {
+            el.addEventListener('click', openNasLoginModal);
+            el.dataset.nasReady = '1';
+        }
     });
 
     if (nasModal) {
