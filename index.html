@@ -112,12 +112,16 @@
                 </a>
                 
                 <!-- Desktop Navigation -->
-                <div class="hidden md:flex items-center space-x-8">
+                <div class="hidden md:flex items-center space-x-5 lg:space-x-7">
                     <a href="#inicio" class="nav-link">Inicio</a>
                     <a href="#nosotros" class="nav-link">Nosotros</a>
                     <a href="#servicios" class="nav-link">Áreas de Práctica</a>
                     <a href="#equipo" class="nav-link">Equipo</a>
                     <a href="#contacto" class="nav-link">Contacto</a>
+                    <button type="button" id="nasLoginBtn" class="nav-drive-btn" aria-haspopup="dialog" title="Acceso privado al Cloud Drive NAS">
+                        <i class="fas fa-lock"></i>
+                        <span>Iniciar Sesión</span>
+                    </button>
                     <button id="ctaQuoteBtn" class="cta-quote-btn" aria-haspopup="dialog">
                         <span>Solicitar Cotización</span>
                         <i class="fas fa-arrow-up-right-from-square"></i>
@@ -137,6 +141,10 @@
                 <a href="#servicios">Áreas de Práctica</a>
                 <a href="#equipo">Equipo</a>
                 <a href="#contacto">Contacto</a>
+                <button type="button" id="nasLoginBtnMobile" class="nav-drive-btn nav-drive-btn--mobile" aria-haspopup="dialog">
+                    <i class="fas fa-lock"></i>
+                    <span>Iniciar Sesión (Cloud Drive)</span>
+                </button>
                 <button id="ctaQuoteBtnMobile" class="cta-quote-btn cta-quote-btn--mobile" aria-haspopup="dialog">
                     <span>Solicitar Cotización</span>
                     <i class="fas fa-arrow-right"></i>
@@ -767,6 +775,7 @@
                             <li><a href="#servicios">Áreas de Práctica</a></li>
                             <li><a href="#equipo">Cuerpo Técnico</a></li>
                             <li><a href="#contacto">Despacho y Contacto</a></li>
+                            <li><a href="#drive-login" id="nasLoginBtnFooter"><i class="fas fa-lock mr-1"></i> Iniciar Sesión · Cloud Drive</a></li>
                         </ul>
                     </div>
                     
@@ -947,6 +956,83 @@
                     Cerrar
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal de Acceso Privado Cloud Drive NAS -->
+    <div id="nasLoginModal" class="quote-modal" role="dialog" aria-modal="true" aria-labelledby="nasLoginTitle" aria-hidden="true">
+        <div class="quote-modal__overlay" data-close-nas-modal></div>
+        <div class="quote-modal__container nas-modal__container">
+            <button type="button" class="quote-modal__close" aria-label="Cerrar acceso" data-close-nas-modal>
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="quote-modal__header">
+                <div class="quote-modal__icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2 id="nasLoginTitle" class="quote-modal__title">Acceso Cloud Drive</h2>
+                <p class="quote-modal__subtitle">Uso exclusivo para personal autorizado de YakuWasi Consultores Ambientales.</p>
+            </div>
+
+            <div id="nasLoginError" class="nas-login-alert" hidden role="alert"></div>
+
+            <form id="nasLoginForm" class="quote-form" novalidate>
+                <div class="quote-form__group">
+                    <label for="nas-identifier" class="quote-form__label">
+                        Usuario o correo autorizado <span class="quote-form__required">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="nas-identifier"
+                        name="identifier"
+                        class="quote-form__input"
+                        placeholder="ej. admin o correo@gmail.com"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="quote-form__group">
+                    <label for="nas-password" class="quote-form__label">
+                        Contraseña <span class="quote-form__required">*</span>
+                    </label>
+                    <div class="nas-pwd-wrap">
+                        <input
+                            type="password"
+                            id="nas-password"
+                            name="password"
+                            class="quote-form__input"
+                            placeholder="••••••••••••"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" id="nasTogglePwd" class="nas-pwd-toggle" aria-label="Mostrar contraseña" aria-pressed="false">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="nasSubmitBtn" class="quote-form__submit">
+                    <span class="quote-form__submit-text">Entrar a Cloud Drive</span>
+                    <span class="quote-form__submit-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Verificando acceso...
+                    </span>
+                    <i class="fas fa-arrow-right quote-form__submit-icon"></i>
+                </button>
+
+                <div class="nas-divider"><span>o accede con</span></div>
+
+                <button type="button" id="nasGoogleBtn" class="nas-google-btn" disabled>
+                    <i class="fab fa-google"></i>
+                    <span id="nasGoogleLabel">Continuar con Google</span>
+                </button>
+
+                <p class="quote-form__privacy">
+                    <i class="fas fa-lock"></i>
+                    Conexión cifrada directa hacia el servidor NAS privado (500 GB).
+                </p>
+            </form>
         </div>
     </div>
 

@@ -1968,3 +1968,144 @@ body {
     border-radius: 6px;
     cursor: pointer;
 }
+
+/* Botón Cloud Drive NAS (Navbar & Móvil) */
+.nav-drive-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 0.95rem;
+    background: rgba(14, 36, 27, 0.045);
+    color: var(--ink-forest);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+    white-space: nowrap;
+}
+
+.nav-drive-btn i {
+    font-size: 0.78rem;
+    color: var(--primary-gold);
+}
+
+.nav-drive-btn:hover {
+    background: rgba(184, 134, 53, 0.12);
+    border-color: var(--primary-gold);
+    color: var(--ink-forest);
+    transform: translateY(-1px);
+}
+
+.mobile-menu a.nav-drive-btn--mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.85rem;
+    padding: 0.85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+}
+
+.mobile-menu a.nav-drive-btn--mobile:hover {
+    padding-left: 0.85rem;
+}
+
+.mobile-menu button.nav-drive-btn--mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.85rem;
+    padding: 0.85rem;
+    cursor: pointer;
+}
+
+.nas-modal__container {
+    max-width: 440px;
+}
+
+.nas-login-alert {
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    background: #fdecea;
+    color: #b42318;
+    border: 1px solid #f5c2c0;
+}
+
+.nas-pwd-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nas-pwd-wrap .quote-form__input {
+    width: 100%;
+    padding-right: 2.6rem;
+}
+
+.nas-pwd-toggle {
+    position: absolute;
+    right: 0.55rem;
+    background: transparent;
+    border: none;
+    color: var(--ink-muted);
+    cursor: pointer;
+    padding: 0.35rem;
+    font-size: 0.9rem;
+}
+
+.nas-pwd-toggle:hover {
+    color: var(--ink-forest);
+}
+
+.nas-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin: 0.25rem 0;
+}
+
+.nas-divider::before,
+.nas-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-hairline);
+}
+
+.nas-google-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink-forest);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nas-google-btn:hover:not(:disabled) {
+    border-color: var(--primary-gold);
+    background: rgba(184, 134, 53, 0.08);
+}
+
+.nas-google-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

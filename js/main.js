@@ -299,6 +299,169 @@ document.addEventListener('DOMContentLoaded', function() {
         drawContours();
     }
     
+    // Modal de Acceso Privado al Cloud Drive NAS (sin credenciales en el código)
+    const nasModal = document.getElementById('nasLoginModal');
+    const nasForm = document.getElementById('nasLoginForm');
+    const nasError = document.getElementById('nasLoginError');
+    const nasGoogleBtn = document.getElementById('nasGoogleBtn');
+    const nasGoogleLabel = document.getElementById('nasGoogleLabel');
+    const nasTogglePwd = document.getElementById('nasTogglePwd');
+    const nasPwdInput = document.getElementById('nas-password');
+    let cachedNasUrl = 'https://instrumentation-cowboy-college-danny.trycloudflare.com';
+
+    async function resolveNasUrl() {
+        try {
+            const res = await fetch('drive/nas-endpoint.json?t=' + Date.now(), { cache: 'no-store' });
+            if (res.ok) {
+                const cfg = await res.json();
+                if (cfg && typeof cfg.url === 'string' && /^https?:\/\//i.test(cfg.url)) {
+                    cachedNasUrl = cfg.url.replace(/\/+$/, '');
+                }
+            }
+        } catch (_) {}
+        return cachedNasUrl;
+    }
+
+    function showNasError(msg) {
+        if (!nasError) return;
+        if (!msg) {
+            nasError.hidden = true;
+            nasError.textContent = '';
+            return;
+        }
+        nasError.textContent = msg;
+        nasError.hidden = false;
+    }
+
+    async function openNasLoginModal(e) {
+        if (e) e.preventDefault();
+        if (!nasModal) return;
+
+        if (mobileMenu && mobileMenu.classList.contains('active')) {
+            mobileMenu.classList.remove('active');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                const ic = mobileMenuBtn.querySelector('i');
+                if (ic) { ic.classList.remove('fa-times'); ic.classList.add('fa-bars'); }
+            }
+        }
+
+        showNasError('');
+        nasModal.classList.add('is-open');
+        nasModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        setTimeout(function() {
+            const idInput = document.getElementById('nas-identifier');
+            if (idInput) idInput.focus();
+        }, 100);
+
+        const nasUrl = await resolveNasUrl();
+        if (nasGoogleBtn && nasGoogleLabel) {
+            try {
+                const stRes = await fetch(nasUrl + '/api/auth/status');
+                if (stRes.ok) {
+                    const st = await stRes.json();
+                    nasGoogleBtn.disabled = !st.googleEnabled;
+                    nasGoogleLabel.textContent = st.googleEnabled
+                        ? 'Continuar con Google'
+                        : 'Google OAuth no configurado';
+                }
+            } catch (_) {
+                nasGoogleBtn.disabled = true;
+            }
+        }
+    }
+
+    function closeNasLoginModal() {
+        if (!nasModal) return;
+        nasModal.classList.remove('is-open');
+        nasModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (nasForm) {
+            nasForm.reset();
+            nasForm.classList.remove('is-submitting');
+        }
+        showNasError('');
+    }
+
+    ['nasLoginBtn', 'nasLoginBtnMobile', 'nasLoginBtnFooter'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', openNasLoginModal);
+    });
+
+    if (nasModal) {
+        nasModal.querySelectorAll('[data-close-nas-modal]').forEach(function(el) {
+            el.addEventListener('click', closeNasLoginModal);
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && nasModal.classList.contains('is-open')) {
+                closeNasLoginModal();
+            }
+        });
+    }
+
+    if (nasTogglePwd && nasPwdInput) {
+        nasTogglePwd.addEventListener('click', function() {
+            const show = nasPwdInput.type === 'password';
+            nasPwdInput.type = show ? 'text' : 'password';
+            nasTogglePwd.setAttribute('aria-pressed', String(show));
+            const icon = nasTogglePwd.querySelector('i');
+            if (icon) icon.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+        });
+    }
+
+    if (nasGoogleBtn) {
+        nasGoogleBtn.addEventListener('click', async function() {
+            if (nasGoogleBtn.disabled) return;
+            const nasUrl = await resolveNasUrl();
+            window.open(nasUrl + '/api/auth/google', '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (nasForm) {
+        nasForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            showNasError('');
+            const identifier = (document.getElementById('nas-identifier')?.value || '').trim();
+            const password = nasPwdInput?.value || '';
+            if (!identifier || !password) {
+                showNasError('Ingresa tu usuario o correo y tu contraseña.');
+                return;
+            }
+
+            nasForm.classList.add('is-submitting');
+            try {
+                const nasUrl = await resolveNasUrl();
+                const res = await fetch(nasUrl + '/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ identifier: identifier, password: password })
+                });
+                const data = await res.json().catch(function() { return {}; });
+                if (!res.ok || !data.token) {
+                    throw new Error(data.error || 'Acceso denegado. Verifica tus credenciales.');
+                }
+
+                const ssoUrl = nasUrl + '/api/auth/sso?token=' + encodeURIComponent(data.token);
+                closeNasLoginModal();
+                const win = window.open(ssoUrl, '_blank', 'noopener,noreferrer');
+                if (!win) {
+                    window.location.href = ssoUrl;
+                }
+            } catch (err) {
+                const msg = err && err.message ? err.message : 'No se pudo conectar con el servidor NAS.';
+                showNasError(msg === 'Failed to fetch' ? 'No se pudo conectar con el servidor NAS. Verifica que la Mac esté encendida.' : msg);
+            } finally {
+                nasForm.classList.remove('is-submitting');
+            }
+        });
+    }
+
+    if (new URLSearchParams(window.location.search).get('login') === '1') {
+        openNasLoginModal();
+    }
+
     // Active Navigation Link & Navbar Scrolled State
     const navbar = document.querySelector('.navbar');
     function setActiveNavLink() {

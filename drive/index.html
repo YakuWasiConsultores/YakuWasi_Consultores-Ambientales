@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Cloud Drive — YakuWasi Consultores Ambientales</title>
+  <link rel="icon" href="../images/Logo_WakuWasi.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1F17;
+      --card: #122B20;
+      --gold: #D8A652;
+      --text: #F4F2EB;
+      --muted: #9EB2A7;
+      --border: rgba(244, 242, 235, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(27, 77, 107, 0.35), transparent 55%),
+                  linear-gradient(160deg, #091A13 0%, #0E261C 60%, #112D22 100%);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
+    }
+    .logo {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      background: #F4F2EB;
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #0B1511;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .back {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .back:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <img src="../images/Logo_WakuWasi.png" alt="YakuWasi" />
+    </div>
+    <div class="tag">YAKU WASI // INTRANET NAS · 500 GB</div>
+    <h1>Conectando a Cloud Drive</h1>
+    <p id="status-msg">Redirigiendo de forma segura al servidor de almacenamiento colaborativo...</p>
+    <a id="direct-btn" class="btn" href="https://instrumentation-cowboy-college-danny.trycloudflare.com" rel="noopener noreferrer">
+      Entrar a Cloud Drive ahora
+    </a>
+    <a class="back" href="../">← Volver a yakuwasi.works</a>
+  </div>
+  <script>
+    (function () {
+      window.location.replace('../?login=1');
+    })();
+  </script>
+</body>
+</html>
